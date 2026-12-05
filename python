@@ -1,0 +1,29 @@
+import networkx as nx
+import matplotlib.pyplot as plt
+
+# Create a network graph
+G = nx.Graph()
+
+# Add nodes (computers)
+G.add_nodes_from(["PC1", "PC2", "PC3", "PC4", "Server"])
+
+# Add connections (edges)
+G.add_edges_from([
+    ("PC1", "Server"),
+    ("PC2", "Server"),
+    ("PC3", "Server"),
+    ("PC4", "Server")
+])
+
+# Draw the network topology
+nx.draw(
+    G,
+    with_labels=True,
+    node_color="lightblue",
+    node_size=2000,
+    font_size=10
+)
+
+# Display the graph
+plt.title("Star Network Topology")
+plt.show()
